@@ -22,5 +22,173 @@
     "max_steps": 15,
     "timeout_seconds": 300,
     "domain": "planning"
+  },
+  {
+    "id": "task_004",
+    "raw_prompt": "Build me a website",
+    "expected_outputs": ["tech stack selection", "file structure", "working code", "deployment notes"],
+    "max_steps": 20,
+    "timeout_seconds": 600,
+    "domain": "coding"
+  },
+  {
+    "id": "task_005",
+    "raw_prompt": "Fix the performance issues in the backend",
+    "expected_outputs": ["bottleneck identification", "optimization strategy", "refactored code"],
+    "max_steps": 18,
+    "timeout_seconds": 600,
+    "domain": "coding"
+  },
+  {
+    "id": "task_006",
+    "raw_prompt": "Make the API better and handle the edge cases",
+    "expected_outputs": ["API redesign", "error handling", "validation logic", "test cases"],
+    "max_steps": 18,
+    "timeout_seconds": 600,
+    "domain": "coding"
+  },
+  {
+    "id": "task_007",
+    "raw_prompt": "Refactor this so it's production-ready",
+    "expected_outputs": ["code restructuring", "logging", "error handling", "configuration management"],
+    "max_steps": 20,
+    "timeout_seconds": 600,
+    "domain": "coding"
+  },
+  {
+    "id": "task_008",
+    "raw_prompt": "Set up some tests, we keep getting bugs",
+    "expected_outputs": ["test framework setup", "test cases", "coverage strategy"],
+    "max_steps": 15,
+    "timeout_seconds": 600,
+    "domain": "coding"
+  },
+  {
+    "id": "task_009",
+    "raw_prompt": "Find the best approach for our machine learning problem",
+    "expected_outputs": ["algorithm comparison", "data requirements", "implementation plan", "evaluation metrics"],
+    "max_steps": 15,
+    "timeout_seconds": 300,
+    "domain": "research"
+  },
+  {
+    "id": "task_010",
+    "raw_prompt": "What database should I use? We have a lot of data and it needs to be fast",
+    "expected_outputs": ["database comparison", "scalability analysis", "migration considerations"],
+    "max_steps": 12,
+    "timeout_seconds": 300,
+    "domain": "research"
+  },
+  {
+    "id": "task_011",
+    "raw_prompt": "Research how other companies solved this kind of authentication problem",
+    "expected_outputs": ["industry practices", "protocol comparison", "security tradeoffs", "recommendation"],
+    "max_steps": 14,
+    "timeout_seconds": 300,
+    "domain": "research"
+  },
+  {
+    "id": "task_012",
+    "raw_prompt": "I need to pick a cloud provider, help me figure out which one",
+    "expected_outputs": ["provider comparison", "cost analysis", "feature matrix"],
+    "max_steps": 12,
+    "timeout_seconds": 300,
+    "domain": "research"
+  },
+  {
+    "id": "task_013",
+    "raw_prompt": "Look into whether we should migrate to microservices or stay monolithic",
+    "expected_outputs": ["architecture tradeoffs", "migration risk assessment", "team readiness evaluation", "decision framework"],
+    "max_steps": 15,
+    "timeout_seconds": 300,
+    "domain": "research"
+  },
+  {
+    "id": "task_014",
+    "raw_prompt": "We need a plan for launching the new feature",
+    "expected_outputs": ["timeline", "milestone breakdown", "risk mitigation", "resource allocation"],
+    "max_steps": 15,
+    "timeout_seconds": 300,
+    "domain": "planning"
+  },
+  {
+    "id": "task_015",
+    "raw_prompt": "Help me organize the project, everything feels chaotic",
+    "expected_outputs": ["priority framework", "task breakdown", "workflow structure", "communication plan"],
+    "max_steps": 15,
+    "timeout_seconds": 300,
+    "domain": "planning"
+  },
+  {
+    "id": "task_016",
+    "raw_prompt": "Figure out our hiring plan for next quarter",
+    "expected_outputs": ["role definitions", "headcount justification", "hiring timeline"],
+    "max_steps": 14,
+    "timeout_seconds": 300,
+    "domain": "planning"
+  },
+  {
+    "id": "task_017",
+    "raw_prompt": "Create a strategy for reducing our technical debt",
+    "expected_outputs": ["debt inventory", "prioritization criteria", "remediation roadmap", "effort estimates"],
+    "max_steps": 16,
+    "timeout_seconds": 400,
+    "domain": "planning"
+  },
+  {
+    "id": "task_018",
+    "raw_prompt": "We need an incident response process, we keep getting caught off guard",
+    "expected_outputs": ["escalation policy", "role assignments", "runbook template", "post-mortem process"],
+    "max_steps": 15,
+    "timeout_seconds": 300,
+    "domain": "planning"
+  },
+  {
+    "id": "task_019",
+    "raw_prompt": "Analyze this data and find something interesting",
+    "expected_outputs": ["exploratory analysis", "key findings", "visualization", "statistical summary"],
+    "max_steps": 16,
+    "timeout_seconds": 500,
+    "domain": "data"
+  },
+  {
+    "id": "task_020",
+    "raw_prompt": "Clean up the dataset, there are problems with it",
+    "expected_outputs": ["data quality report", "cleaning pipeline", "validation rules"],
+    "max_steps": 14,
+    "timeout_seconds": 400,
+    "domain": "data"
+  },
+  {
+    "id": "task_021",
+    "raw_prompt": "Build a dashboard that shows the important metrics",
+    "expected_outputs": ["metric selection", "dashboard layout", "data pipeline", "visualization code"],
+    "max_steps": 18,
+    "timeout_seconds": 600,
+    "domain": "data"
+  },
+  {
+    "id": "task_022",
+    "raw_prompt": "We need to understand why our numbers dropped last month",
+    "expected_outputs": ["root cause analysis", "data segmentation", "trend comparison", "actionable insights"],
+    "max_steps": 15,
+    "timeout_seconds": 400,
+    "domain": "data"
+  },
+  {
+    "id": "task_023",
+    "raw_prompt": "Set up a data pipeline, we have data coming from multiple sources",
+    "expected_outputs": ["architecture design", "ETL logic", "schema mapping", "scheduling strategy"],
+    "max_steps": 18,
+    "timeout_seconds": 600,
+    "domain": "data"
+  },
+  {
+    "id": "task_024",
+    "raw_prompt": "Make a report that helps leadership make better decisions",
+    "expected_outputs": ["KPI selection", "report structure", "data storytelling", "executive summary format"],
+    "max_steps": 15,
+    "timeout_seconds": 400,
+    "domain": "data"
   }
 ]
