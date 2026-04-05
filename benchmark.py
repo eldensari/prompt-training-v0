@@ -210,11 +210,26 @@ def run_agent(
         acceleration = [velocity[i + 1] - velocity[i]
                         for i in range(len(velocity) - 1)]
 
-    # Spec match — check how many expected outputs are mentioned
+    # Spec match — LLM-based semantic matching against expected outputs
     spec_match = 0.0
-    if expected_outputs:
-        full_output = " ".join(a["action"] for a in action_log).lower()
-        matches = sum(1 for kw in expected_outputs if kw.lower() in full_output)
+    if expected_outputs and action_log:
+        full_output = " ".join(a["action"] for a in action_log)
+        # Truncate to avoid exceeding context limits
+        output_summary = full_output[:3000]
+        matches = 0
+        for expected in expected_outputs:
+            match_prompt = (
+                "Does the following agent output meaningfully address or cover "
+                f"this expected output: \"{expected}\"?\n\n"
+                f"Agent output:\n{output_summary}\n\n"
+                "Answer YES or NO only."
+            )
+            try:
+                verdict = _call_llm(match_prompt, model, temperature=0.0)
+                if verdict.strip().upper().startswith("YES"):
+                    matches += 1
+            except Exception:
+                pass
         spec_match = matches / len(expected_outputs)
 
     return {
@@ -284,21 +299,23 @@ def run_experiment(
         }
 
     elif condition in ("B1", "B2"):
-        # Run Prompt Training first
+        # Run Prompt Training first — PT time does NOT count against agent timeout
         update_situation = (condition == "B2")
         pt_result = prompt_train(
             raw_prompt, model=pt_model, n_samples=n_samples,
             update_situation=update_situation,
         )
 
-        # Run agent on refined prompt
+        # Run agent on refined prompt — timeout starts fresh from here
         agent_result = run_agent(
             pt_result["refined_prompt"], agent_model,
             max_steps, timeout, n_samples, expected
         )
 
-        # Combine token counts
+        # Combine token counts (PT + agent) for total cost tracking
         agent_result["total_tokens"] += pt_result["total_tokens_used"]
+        # Track PT time separately; agent time_sec is already agent-only
+        agent_result["pt_time_sec"] = pt_result["pre_processing_time"]
 
         return {
             "task_id": task["id"],
