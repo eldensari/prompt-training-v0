@@ -1,0 +1,26 @@
+[
+  {
+    "id": "task_001",
+    "raw_prompt": "Write some code that does something useful with data",
+    "expected_outputs": ["data processing logic", "input/output handling", "working code"],
+    "max_steps": 20,
+    "timeout_seconds": 600,
+    "domain": "coding"
+  },
+  {
+    "id": "task_002",
+    "raw_prompt": "I want to sign up for a service that automatically shows all my subscriptions when I link my bank. I have 3 cards total. I want to reduce wasted spending.",
+    "expected_outputs": ["service comparison", "signup method", "card linking instructions"],
+    "max_steps": 10,
+    "timeout_seconds": 300,
+    "domain": "research"
+  },
+  {
+    "id": "task_003",
+    "raw_prompt": "Improve our team's productivity somehow",
+    "expected_outputs": ["tool recommendations", "process improvements", "concrete action items"],
+    "max_steps": 15,
+    "timeout_seconds": 300,
+    "domain": "planning"
+  }
+]
