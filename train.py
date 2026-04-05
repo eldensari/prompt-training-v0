@@ -27,7 +27,7 @@ from typing import Optional
 import numpy as np
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 # ---------------------------------------------------------------------------
 # Model registry
@@ -142,6 +142,7 @@ def semantic_cluster(
         merged = False
 
         # Compare against one representative (first member) of each cluster
+        nli_failed = False
         for cluster in clusters:
             rep = cluster[0]
             nli_prompt = (
@@ -159,7 +160,12 @@ def semantic_cluster(
                     merged = True
                     break
             except Exception:
-                pass
+                # API error — don't create a false new cluster.
+                # Conservatively merge into this cluster and move on.
+                cluster.append(i)
+                merged = True
+                nli_failed = True
+                break
 
         if not merged:
             clusters.append([i])
@@ -202,11 +208,13 @@ def measure_semantic_entropy(
             - cluster_sizes: list[int]
             - responses: list[str]
     """
+    tokens_used = 0
     responses = []
     for _ in range(n_samples):
         try:
             resp = _call_llm(prompt, model, system=system, temperature=0.7)
             responses.append(resp)
+            tokens_used += _count_tokens_approx(prompt + resp)
         except Exception as e:
             responses.append(f"[ERROR: {e}]")
 
@@ -226,6 +234,7 @@ def measure_semantic_entropy(
         "n_clusters": len(clusters),
         "cluster_sizes": cluster_sizes,
         "responses": responses,
+        "tokens_used": tokens_used,
     }
 
 

@@ -43,7 +43,7 @@ from train import (
     _count_tokens_approx,
 )
 
-load_dotenv()
+load_dotenv(override=True)
 
 RESULTS_DIR = Path(__file__).parent / "results"
 RESULTS_TSV = RESULTS_DIR / "results.tsv"
@@ -121,6 +121,7 @@ def run_agent(
         model, n_samples
     )
     entropy_history.append(h0["entropy"])
+    total_tokens += h0.get("tokens_used", 0)
 
     execution_context = f"Task: {prompt}"
 
@@ -180,6 +181,7 @@ def run_agent(
             model, n_samples
         )
         entropy_history.append(h_step["entropy"])
+        total_tokens += h_step.get("tokens_used", 0)
 
         # Loop detection
         loop_result = detect_loop(entropy_history)
