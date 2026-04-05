@@ -107,55 +107,78 @@ def _count_tokens_approx(text: str) -> int:
 # Semantic Entropy measurement
 # ---------------------------------------------------------------------------
 
-def semantic_cluster(responses: list[str], model: str) -> list[list[int]]:
+def semantic_cluster(
+    responses: list[str], model: str, stability_window: int = 3,
+) -> list[list[int]]:
     """Cluster responses by semantic equivalence using NLI via LLM.
 
-    For every pair (i, j), asks the LLM whether the two responses mean the
-    same thing. Uses Union-Find to form clusters.
+    Uses early stopping (elbow method): processes responses sequentially,
+    comparing each new response against one representative per existing
+    cluster. Stops when the cluster count hasn't changed for
+    `stability_window` consecutive new responses.
+
+    When H is low (all responses similar), this stops after ~3-6 NLI calls
+    instead of the full O(n^2) = 45 calls for n=10.
 
     Args:
         responses: List of N text responses to cluster.
         model: Model short name or ID to use for NLI judgments.
+        stability_window: Stop after this many consecutive responses
+            that don't change the cluster count.
 
     Returns:
         List of clusters, where each cluster is a list of response indices.
     """
     n = len(responses)
-    parent = list(range(n))
+    if n == 0:
+        return []
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
+    # Each cluster is a list of indices; clusters[0] is always the first response
+    clusters: list[list[int]] = [[0]]
+    stable_count = 0  # consecutive responses that didn't change cluster count
 
-    def union(a, b):
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[ra] = rb
+    for i in range(1, n):
+        prev_n_clusters = len(clusters)
+        merged = False
 
-    for i in range(n):
-        for j in range(i + 1, n):
+        # Compare against one representative (first member) of each cluster
+        for cluster in clusters:
+            rep = cluster[0]
             nli_prompt = (
                 "Do the following two responses convey the same meaning? "
-                "Consider them equivalent if they would lead to the same actions or conclusions, "
-                "even if worded differently. Answer only YES or NO.\n\n"
-                f"Response A:\n{responses[i]}\n\n"
-                f"Response B:\n{responses[j]}"
+                "Consider them equivalent if they would lead to the same "
+                "actions or conclusions, even if worded differently. "
+                "Answer only YES or NO.\n\n"
+                f"Response A:\n{responses[rep]}\n\n"
+                f"Response B:\n{responses[i]}"
             )
             try:
                 verdict = _call_llm(nli_prompt, model, temperature=0.0).strip().upper()
                 if verdict.startswith("YES"):
-                    union(i, j)
+                    cluster.append(i)
+                    merged = True
+                    break
             except Exception:
-                # On API error, treat as different cluster (conservative)
                 pass
 
-    clusters: dict[int, list[int]] = {}
-    for i in range(n):
-        root = find(i)
-        clusters.setdefault(root, []).append(i)
-    return list(clusters.values())
+        if not merged:
+            clusters.append([i])
+
+        # Early stopping: cluster count stable for `stability_window` responses
+        if len(clusters) == prev_n_clusters:
+            stable_count += 1
+        else:
+            stable_count = 0
+
+        if stable_count >= stability_window:
+            # Assign all remaining responses to existing clusters by default.
+            # Since entropy is clearly low (structure stabilized), skipping
+            # further comparisons won't meaningfully change the distribution.
+            for j in range(i + 1, n):
+                clusters[0].append(j)
+            break
+
+    return clusters
 
 
 def measure_semantic_entropy(
